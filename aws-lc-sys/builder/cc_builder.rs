@@ -160,15 +160,13 @@ impl CcBuilder {
                     "AWS_LC_SYS_NO_ASM only allowed for debug builds!"
                 );
                 if compiler.is_like_gnu() || compiler.is_like_clang() {
-                    let file_prefix_map_option =
-                        format!("-ffile-prefix-map={}=", self.manifest_dir.display());
+                    let path_str = format!("\"{}\"", self.manifest_dir.display());
+
+                    let file_prefix_map_option = format!("-ffile-prefix-map={}=", path_str);
                     if let Ok(true) = cc_build.is_flag_supported(&file_prefix_map_option) {
                         cc_build.flag(file_prefix_map_option);
                     } else {
-                        cc_build.flag_if_supported(format!(
-                            "-fdebug-prefix-map={}=",
-                            self.manifest_dir.display()
-                        ));
+                        cc_build.flag_if_supported(format!("-fdebug-prefix-map={}=", path_str));
                     }
                 }
             }
